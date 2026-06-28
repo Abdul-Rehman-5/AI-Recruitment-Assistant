@@ -1,0 +1,18 @@
+fastapi
+uvicorn
+python-multipart
+streamlit
+streamlit-extras
+requests
+pandas
+plotly
+python-dotenv
+google-generativeai
+scikit-learn
+pdfplumber
+reportlab
+pdfminer.six
+python-dateutil
+sentence-transformers
+torch==2.4.1+cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
