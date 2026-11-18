@@ -35,7 +35,7 @@ RecruitIQ eliminates the manual effort of resume screening by combining **semant
 | 🎯 **Skill Gap Analysis** | Identifies matched and missing skills between candidate and job requirements |
 | 📊 **ATS Scoring** | Calculates a weighted final score (60% skill match + 40% semantic similarity) |
 | 🏆 **Candidate Ranking** | Ranks all candidates by ATS score with visual comparison charts |
-| 🤖 **Gemini AI Analysis** | Generates strengths, weaknesses, recommendations, and hiring assessment |
+| 🤖 **Gemini AI Analysis** | Generates strengths, weaknesses, recommendations, and hiring assessment |a 
 | 🎤 **Interview Questions** | Auto-generates tailored technical, project, and behavioral questions per candidate |
 | 📄 **PDF Report Export** | One-click professional PDF report export for each candidate |
 | 📈 **Visual Analytics** | Interactive Plotly charts for ATS comparison and skill vs semantic scores |
