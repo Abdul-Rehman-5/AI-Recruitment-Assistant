@@ -107,15 +107,14 @@ AI-Recruitment-Assistant/
 ├── 📁 frontend/
 │   └── app.py                     # Streamlit UI
 │
-├── 📁 uploads/                    # Uploaded resumes (not in repo)
-│
 └── 📁 tests/
     ├── test_candidate.py
     ├── test_env.py
     ├── test_gemini.py
     ├── test_ranking.py
     ├── test_similarity.py
-    └── test_skills.py
+    ├── test_skills.py
+    └── test_upload.py
 ```
 
 ---

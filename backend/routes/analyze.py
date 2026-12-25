@@ -1,5 +1,4 @@
 from fastapi import APIRouter, UploadFile, File, Form
-import os
 
 from backend.services.feedback import generate_feedback
 from backend.services.skill_matcher import (
@@ -28,22 +27,13 @@ from backend.services.similarity import calculate_similarity
 
 router = APIRouter()
 
-UPLOAD_DIR = "uploads"
-
 @router.post("/analyze")
 async def analyze_resume(
     resume: UploadFile = File(...),
     job_description: str = Form(...)
 ):
-    file_path = os.path.join(
-        UPLOAD_DIR,
-        resume.filename
-    )
-
-    with open(file_path, "wb") as buffer:
-        buffer.write(await resume.read())
-
-    resume_text = extract_text_from_pdf(file_path)
+    # Read the upload directly: the client controls resume.filename, so never build a path from it
+    resume_text = extract_text_from_pdf(resume.file)
     
     candidate_name = extract_name(
     resume_text
