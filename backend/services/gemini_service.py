@@ -97,20 +97,14 @@ Return JSON only. No markdown. No explanation.
     except Exception as e:
 
         print("Gemini Analysis Error:", str(e))
-        print("Raw response:", response.text if 'response' in dir() else "N/A")
 
+        # Never invent an assessment: a recruiter could take it for a real one
         return {
-            "strengths": [
-                "Strong resume submitted"
-            ],
-            "weaknesses": [
-                "AI analysis unavailable"
-            ],
-            "recommendations": [
-                "Retry later when Gemini quota resets"
-            ],
+            "strengths": [],
+            "weaknesses": [],
+            "recommendations": [],
             "hiring_assessment":
-                "AI analysis currently unavailable due to API limits."
+                "AI analysis is not available right now. The scores do not depend on it."
         }
 
 
@@ -163,23 +157,9 @@ Return JSON only. No markdown. No explanation.
     except Exception as e:
 
         print("Interview Question Error:", str(e))
-        print("Raw response:", response.text if 'response' in dir() else "N/A")
 
         return {
-            "technical": [
-                "Explain overfitting and underfitting.",
-                "How does cosine similarity work?",
-                "Explain the difference between TensorFlow and PyTorch.",
-                "How would you deploy an ML model?",
-                "What is cross validation?"
-            ],
-            "project": [
-                "Explain your most challenging project.",
-                "Why did you choose your model architecture?",
-                "How did you evaluate model performance?"
-            ],
-            "behavioral": [
-                "Tell me about a difficult problem you solved.",
-                "Describe a time you worked in a team."
-            ]
+            "technical": [],
+            "project": [],
+            "behavioral": []
         }

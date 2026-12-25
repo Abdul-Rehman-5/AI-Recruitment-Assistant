@@ -1,3 +1,5 @@
+from html import escape
+
 import streamlit as st
 import requests
 import pandas as pd
@@ -630,7 +632,7 @@ with st.sidebar:
         st.markdown(f'<div class="sidebar-feature"><span>{icon}</span><span>{label}</span></div>', unsafe_allow_html=True)
 
     st.markdown('<hr class="sidebar-divider">', unsafe_allow_html=True)
-    st.markdown('<div class="sidebar-powered">Powered by MiniLM · Gemini 2.5 Flash</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-powered">Powered by MiniLM · Gemini</div>', unsafe_allow_html=True)
 
 
 # ══════════════════════════════════════════
@@ -769,7 +771,7 @@ if "candidates" in st.session_state and len(st.session_state["candidates"]) > 0:
         <div class="kpi-card blue">
             <div class="kpi-label">Top ATS Score</div>
             <div class="kpi-value">{top['final_score']}%</div>
-            <div class="kpi-sub">{top['candidate_name']}</div>
+            <div class="kpi-sub">{escape(top['candidate_name'])}</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -799,7 +801,7 @@ if "candidates" in st.session_state and len(st.session_state["candidates"]) > 0:
         <div class="winner-icon">🏆</div>
         <div>
             <div class="winner-label">Top Ranked Candidate</div>
-            <div class="winner-name">{top['candidate_name']}</div>
+            <div class="winner-name">{escape(top['candidate_name'])}</div>
         </div>
         <div class="winner-score">{top['final_score']}%</div>
     </div>
@@ -952,21 +954,21 @@ if "candidates" in st.session_state and len(st.session_state["candidates"]) > 0:
                 <div class="contact-icon">👤</div>
                 <div class="contact-meta">
                     <div class="contact-key">Full Name</div>
-                    <div class="contact-val">{candidate['candidate_name']}</div>
+                    <div class="contact-val">{escape(candidate['candidate_name'] or 'Not found')}</div>
                 </div>
             </div>
             <div class="contact-row">
                 <div class="contact-icon">✉️</div>
                 <div class="contact-meta">
                     <div class="contact-key">Email Address</div>
-                    <div class="contact-val">{candidate['email']}</div>
+                    <div class="contact-val">{escape(candidate['email'] or 'Not found')}</div>
                 </div>
             </div>
             <div class="contact-row">
                 <div class="contact-icon">📱</div>
                 <div class="contact-meta">
                     <div class="contact-key">Phone Number</div>
-                    <div class="contact-val">{candidate['phone']}</div>
+                    <div class="contact-val">{escape(candidate['phone'] or 'Not found')}</div>
                 </div>
             </div>
             """, unsafe_allow_html=True)
@@ -1124,7 +1126,7 @@ if "candidates" in st.session_state and len(st.session_state["candidates"]) > 0:
 
         st.markdown(f"""
         <div class="assessment-block">
-            <div class="assessment-text">{analysis['hiring_assessment']}</div>
+            <div class="assessment-text">{escape(analysis['hiring_assessment'])}</div>
         </div>
         """, unsafe_allow_html=True)
 

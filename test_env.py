@@ -3,4 +3,5 @@ import os
 
 load_dotenv()
 
-print(os.getenv("GEMINI_API_KEY"))
+# Never print the key itself
+print("GEMINI_API_KEY is set:", bool(os.getenv("GEMINI_API_KEY")))

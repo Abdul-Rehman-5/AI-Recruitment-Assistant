@@ -12,6 +12,7 @@ from reportlab.platypus import (
 )
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 from io import BytesIO
+from xml.sax.saxutils import escape
 
 
 # ── Color Palette ──
@@ -169,6 +170,11 @@ def _score_table(semantic, skill, final):
     return tbl
 
 
+def _text(value, style):
+    # Paragraph reads tags such as <img src=...>, and this text comes from a resume or the AI model
+    return Paragraph(escape(str(value)), style)
+
+
 def generate_pdf_report(candidate: dict) -> bytes:
     buffer = BytesIO()
     s = _styles()
@@ -186,7 +192,7 @@ def generate_pdf_report(candidate: dict) -> bytes:
 
     # ══ HEADER BANNER ══
     header_data = [[
-        Paragraph(candidate.get("candidate_name", "Unknown"), s["name"]),
+        _text(candidate.get("candidate_name", "Unknown"), s["name"]),
         Paragraph("AI Recruitment Report", s["role"]),
     ]]
     header_tbl = Table(
@@ -254,11 +260,11 @@ def generate_pdf_report(candidate: dict) -> bytes:
             Paragraph("✗  MISSING SKILLS", s["tag_red"]),
         ],
         [
-            Paragraph(
+            _text(
                 "  ·  ".join(matched) if matched else "None identified",
                 s["body"]
             ),
-            Paragraph(
+            _text(
                 "  ·  ".join(missing) if missing else "No gaps found",
                 s["body"]
             ),
@@ -284,18 +290,18 @@ def generate_pdf_report(candidate: dict) -> bytes:
 
     story += _section_header("Strengths", s)
     for item in analysis.get("strengths", []):
-        story.append(Paragraph(f"•  {item}", s["bullet"]))
+        story.append(_text(f"•  {item}", s["bullet"]))
 
     story += _section_header("Areas to Probe", s)
     for item in analysis.get("weaknesses", []):
-        story.append(Paragraph(f"•  {item}", s["bullet"]))
+        story.append(_text(f"•  {item}", s["bullet"]))
 
     story += _section_header("Recommendations", s)
     for item in analysis.get("recommendations", []):
-        story.append(Paragraph(f"•  {item}", s["bullet"]))
+        story.append(_text(f"•  {item}", s["bullet"]))
 
     story += _section_header("Hiring Assessment", s)
-    story.append(Paragraph(
+    story.append(_text(
         analysis.get("hiring_assessment", "—"),
         s["assessment"]
     ))
@@ -318,7 +324,7 @@ def generate_pdf_report(candidate: dict) -> bytes:
 
         for idx, q in enumerate(qs, start=1):
             story.append(Paragraph(f"Q{idx}", s["q_label"]))
-            story.append(Paragraph(q, s["q_text"]))
+            story.append(_text(q, s["q_text"]))
 
     # ══ FOOTER NOTE ══
     story.append(Spacer(1, 8 * mm))
