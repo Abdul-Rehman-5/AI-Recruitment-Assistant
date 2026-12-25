@@ -23,3 +23,18 @@ def test_matched_and_missing_skills():
     assert set(result["matched"]) == {"python", "tensorflow", "sql"}
     assert result["missing"] == ["docker"]
     assert result["skill_score"] == 75
+
+
+@pytest.mark.parametrize("resume, job, matched, missing", [
+    ("MySQL", "SQL", ["sql"], []),
+    ("PostgreSQL", "SQL", ["sql"], []),
+    ("GitHub", "Git", ["git"], []),
+    ("MySQL", "MySQL", ["mysql"], []),
+    ("SQL", "MySQL", [], ["mysql"]),
+    ("Git", "GitHub", [], ["github"]),
+    ("JavaScript", "Java", [], ["java"])
+])
+def test_a_specific_skill_covers_the_general_one_only(resume, job, matched, missing):
+    result = compare_skills(extract_skills(resume), extract_skills(job))
+
+    assert (result["matched"], result["missing"]) == (matched, missing)

@@ -4,6 +4,9 @@ import re
 with open("data/skills.json", "r") as file:
     SKILLS_DB = json.load(file)
 
+# A job asking for the skill on the left also accepts these on a resume, never the reverse
+COVERED_BY = {"sql": {"mysql", "postgresql"}, "git": {"github"}}
+
 def extract_skills(text):
     text = text.lower()
 
@@ -26,7 +29,7 @@ def compare_skills(
 
     for skill in jd_skills:
 
-        if skill in resume_skills:
+        if skill in resume_skills or COVERED_BY.get(skill, set()) & set(resume_skills):
             matched.append(skill)
 
         else:

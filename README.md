@@ -89,7 +89,7 @@ The tests use stand-ins for Gemini and the embedding model, so they need no API 
 
 ## Limitations
 
-- It recognises only the skills listed in `data/skills.json`, and only by that exact name. So "MySQL" does not count as SQL.
+- It recognises only the skills listed in `data/skills.json`, and only by that exact name. The exceptions: when a job asks for SQL, MySQL or PostgreSQL on the resume also counts, and when it asks for Git, GitHub also counts. It does not work the other way round.
 - It reads text PDFs, not scanned images.
 - The ranking has not been tested against human recruiters. Use it to support a decision, not to make one.
 
