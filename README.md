@@ -69,10 +69,17 @@ backend/
   services/           Parsing, embeddings, skills, scoring, Gemini, PDF report
 frontend/app.py       Streamlit dashboard
 data/skills.json      The skills it can recognise
-test_*.py             Small test scripts
+tests/                Automated tests
 ```
 
-Run one test with, for example, `python test_upload.py`. The upload and report tests need no API key.
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests use stand-ins for Gemini and the embedding model, so they need no API key.
 
 ## Privacy and security
 
@@ -82,7 +89,7 @@ Run one test with, for example, `python test_upload.py`. The upload and report t
 
 ## Limitations
 
-- It recognises only the skills listed in `data/skills.json`.
+- It recognises only the skills listed in `data/skills.json`, and matches them as plain text. So "JavaScript" also counts as Java.
 - It reads text PDFs, not scanned images.
 - The ranking has not been tested against human recruiters. Use it to support a decision, not to make one.
 
