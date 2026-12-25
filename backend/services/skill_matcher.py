@@ -1,4 +1,5 @@
 import json
+import re
 
 with open("data/skills.json", "r") as file:
     SKILLS_DB = json.load(file)
@@ -9,7 +10,8 @@ def extract_skills(text):
     found_skills = []
 
     for skill in SKILLS_DB:
-        if skill.lower() in text:
+        # Whole words only, so JavaScript is not Java. A version may follow, as in Python3 or C++17
+        if re.search(rf"(?<![a-z0-9]){re.escape(skill.lower())}(?![a-z])", text):
             found_skills.append(skill)
 
     return list(set(found_skills))

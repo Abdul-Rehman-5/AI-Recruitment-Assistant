@@ -1,4 +1,17 @@
+import pytest
+
 from backend.services.skill_matcher import compare_skills, extract_skills
+
+
+@pytest.mark.parametrize("text, skills", [
+    ("JavaScript", set()),
+    ("GitHub", {"github"}),
+    ("MySQL and PostgreSQL", {"mysql", "postgresql"}),
+    ("Java, Git/GitHub (SQL).", {"java", "git", "github", "sql"}),
+    ("Python3, C++17 and scikit-learn", {"python", "c++", "scikit-learn"})
+])
+def test_only_whole_skills_count(text, skills):
+    assert set(extract_skills(text)) == skills
 
 
 def test_matched_and_missing_skills():
